@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "overlay",
+  "version": "${version}",
+  "name": "Overlay",
+  "description": "Modulares Klick-GUI mit Kategorien, Toggles und HUD-Elementen.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.overlay.OverlayClient"]
+  },
+  "mixins": ["overlay.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
