@@ -11,10 +11,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class OverlayClient implements ClientModInitializer {
     public static final String MOD_ID = "overlay";
+    public static final KeyBinding.Category OVERLAY_CATEGORY =
+            KeyBinding.Category.create(Identifier.of(MOD_ID, "general"));
 
     @Override
     public void onInitializeClient() {
@@ -25,7 +28,7 @@ public class OverlayClient implements ClientModInitializer {
                 "key.overlay.open_gui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "category.overlay"
+                OVERLAY_CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
