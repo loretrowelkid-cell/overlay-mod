@@ -5,6 +5,7 @@ import com.example.overlay.module.Category;
 import com.example.overlay.module.ModuleManager;
 import com.example.overlay.module.OverlayModule;
 import com.example.overlay.setting.BoolSetting;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
@@ -104,7 +105,11 @@ public final class ClickGui extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+
         for (Panel panel : panels) {
             if (inside(mouseX, mouseY, panel.x, panel.y, WIDTH, HEADER_H)) {
                 if (button == 0) {
@@ -137,11 +142,14 @@ public final class ClickGui extends Screen {
                 return true;
             }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(click, doubled);
     }
 
     @Override
-    public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
+    public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+
         for (Panel panel : panels) {
             if (panel.dragging) {
                 panel.x = (int) (mouseX - panel.dragOffsetX);
@@ -149,13 +157,13 @@ public final class ClickGui extends Screen {
                 return true;
             }
         }
-        return super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+        return super.mouseDragged(click, deltaX, deltaY);
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+    public boolean mouseReleased(Click click) {
         panels.forEach(p -> p.dragging = false);
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(click);
     }
 
     @Override
